@@ -31,11 +31,13 @@ section{padding:clamp(4rem,12vw,8rem) var(--pad);position:relative}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 .note{font-size:.72rem;letter-spacing:.08em;color:var(--silver);border:1px dashed var(--line);display:inline-block;padding:.3rem .6rem}
 /* nav */
-header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--pad);background:linear-gradient(var(--ink),transparent);backdrop-filter:blur(6px)}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--pad);}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--ink),transparent);backdrop-filter:blur(6px);pointer-events:none}
+.logo,#burger{position:relative;z-index:2}
 .logo{font:700 1.15rem var(--serif);letter-spacing:.12em;text-decoration:none}.logo i{color:var(--ox2)}
 nav{display:flex;gap:1.6rem}nav a{font:600 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--silver)}nav a:hover{color:var(--ivory)}
 #burger{display:none;width:44px;height:44px;font-size:1.4rem}
-@media(max-width:800px){#burger{display:block}nav{position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;transform:translateY(-100%);transition:transform .4s}nav.open{transform:none}nav a{font:500 2.4rem var(--serif);text-transform:none;letter-spacing:0;color:var(--ivory)}header{z-index:60}}
+@media(max-width:800px){#burger{display:block}nav{position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;transform:translateY(-100%);visibility:hidden;transition:transform .4s,visibility .4s}nav.open{transform:none;visibility:visible}nav a{font:500 2.4rem var(--serif);text-transform:none;letter-spacing:0;color:var(--ivory)}header{z-index:60}}
 /* hero */
 #home{min-height:100svh;display:grid;align-items:end;padding-top:7rem;overflow:hidden}
 #home .bg{position:absolute;inset:0;background:var(--ink) url(assets/juno-hero.jpg) 70% 15%/cover;filter:grayscale(.35) contrast(1.05)}
@@ -64,6 +66,11 @@ figcaption{margin-top:.8rem;font:500 1.1rem var(--serif)}figcaption span{display
 .ctl{display:flex;gap:.6rem;padding:1rem var(--pad) 0;align-items:center}.ctl button{width:48px;height:48px;border:1px solid var(--line);font-size:1.2rem}.ctl button:hover{border-color:var(--ivory)}
 dialog{background:var(--ink);color:var(--ivory);border:1px solid var(--line);max-width:min(94vw,900px);max-height:94svh;padding:1rem;margin:auto}dialog::backdrop{background:#000d}
 dialog img{max-height:68svh;width:auto;margin:0 auto 1rem}dialog button{float:right;padding:.4rem .8rem;border:1px solid var(--line)}
+/* reels */
+#reels{padding-inline:0}#reels .head{padding-inline:var(--pad);max-width:900px}
+.track figure.rl{cursor:pointer;position:relative}.track video{display:block;background:#000;box-shadow:0 20px 50px #000a}
+.rl.p video{height:min(66svh,520px);width:auto;aspect-ratio:9/16}.rl.l video{width:min(84vw,720px);height:auto;aspect-ratio:16/9}
+.rl:not(.on):after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;color:var(--ivory);text-shadow:0 2px 12px #000;pointer-events:none}
 /* room */
 #room{background:var(--ivory);color:var(--ink)}#room h2 em,#room .eyebrow{color:var(--ox)}#room .note{color:#555;border-color:#0003}
 .mag{display:grid;gap:1.5rem;margin-top:2rem}@media(min-width:800px){.mag{grid-template-columns:1.4fr 1fr 1fr}.mag article:first-child{grid-row:span 2}}
@@ -108,7 +115,7 @@ footer{padding:3rem var(--pad);border-top:1px solid var(--line);display:grid;gap
 </section>
 
 <section id="sounds">
-  <p class="eyebrow">I — Static Sounds</p>
+  <p class="eyebrow">Static Sounds</p>
   <h2>Original <em>music</em></h2>
   <div class="rel">
     <div class="cover" id="cover"></div>
@@ -123,7 +130,7 @@ footer{padding:3rem var(--pad);border-top:1px solid var(--line);display:grid;gap
 
 <section id="visions">
   <div class="head rv">
-    <p class="eyebrow">II — Static Visions · Vol. 01</p>
+    <p class="eyebrow">Static Visions · Vol. 01</p>
     <h2>Beautifully <em>Strange</em></h2>
     <p>A first collection of surreal digital art. <span class="note">Provisional artwork — final selection &amp; print prep pending</span></p>
   </div>
@@ -134,15 +141,25 @@ footer{padding:3rem var(--pad);border-top:1px solid var(--line);display:grid;gap
   <dialog id="dlg"><button id="dclose" aria-label="Close">✕</button><img id="dimg" alt=""><h3 id="dt"></h3><p id="dd" style="color:var(--silver)"></p></dialog>
 </section>
 
+<section id="reels">
+  <div class="head rv">
+    <p class="eyebrow">Motion</p>
+    <h2>Short <em>reels</em></h2>
+    <p>Moments from Juno’s world. Tap to play.</p>
+  </div>
+  <div class="car"><div class="track" id="rtrack" tabindex="0" aria-label="Reels"></div>
+    <div class="ctl"><button id="rprev" aria-label="Previous reel">←</button><button id="rnext" aria-label="Next reel">→</button></div></div>
+</section>
+
 <section id="room">
-  <p class="eyebrow">III — The Static Room</p>
+  <p class="eyebrow">The Static Room</p>
   <h2>A room of <em>her own</em></h2>
   <p>Journal, studio notes and recommendations. <span class="note">Placeholder entries — no real stories published yet</span></p>
   <div class="mag" id="mag"></div>
 </section>
 
 <section id="shop">
-  <p class="eyebrow">IV — Shop</p>
+  <p class="eyebrow">Shop</p>
   <h2>Digital <em>releases</em></h2>
   <p>Checkout &amp; downloads via Ko-fi.</p>
   <div class="shop" id="shopgrid"></div>
@@ -151,7 +168,7 @@ footer{padding:3rem var(--pad);border-top:1px solid var(--line);display:grid;gap
 <section id="about">
   <img src="assets/juno-fullbody.jpg" alt="Juno Static standing in her room" loading="lazy">
   <div class="rv">
-    <p class="eyebrow">V — About Juno</p>
+    <p class="eyebrow">About Juno</p>
     <h2>The girl between <em>the songs</em></h2>
     <p>Juno Static is a fictional adult artist created with AI. Her songs and artworks are original creative releases within this project. Music, art, gaming, late nights, good conversations and a little bit of chaos.</p>
     <blockquote>“I’m not difficult to understand. You’re just listening to the wrong song.”</blockquote>
@@ -177,7 +194,7 @@ footer{padding:3rem var(--pad);border-top:1px solid var(--line);display:grid;gap
 
 <script>
 /* ================= DATA — edit here ================= */
-const NAV=[["home","Home"],["sounds","Sounds"],["visions","Visions"],["room","Room"],["shop","Shop"],["about","About"]];
+const NAV=[["home","Home"],["sounds","Sounds"],["visions","Visions"],["reels","Reels"],["room","Room"],["shop","Shop"],["about","About"]];
 // Music: leave src "" until real audio exists. cover: path or "". links: {streaming:"",buy:""}
 const KOFI="https://ko-fi.com/junostatic";
 // Previews are 60s clips (assets/audio). Full tracks are sold on Ko-fi. Per-song Ko-fi links: set "buy" (falls back to KOFI).
@@ -202,6 +219,8 @@ const JOURNAL=[
  {tag:"Journal",title:"Latest entry goes here",text:"Placeholder. Replace with a real journal entry.",img:"assets/juno-portrait-2.jpg"},
  {tag:"Studio notes",title:"Studio diary",text:"Placeholder for behind-the-scenes notes.",img:"assets/juno-portrait-3.jpg"},
  {tag:"Playlist",title:"Recommendations",text:"Placeholder for playlists and recommendations.",img:"assets/juno-portrait-4.jpg"}];
+// Reels: [file in assets/reels (.mp4 + .jpg poster), "p" portrait | "l" landscape]
+const REELS=[["reel-07","p"],["reel-03","p"],["reel-01","l"],["reel-04","p"],["reel-05","l"],["reel-08","p"],["reel-02","l"],["reel-06","l"]];
 const SOCIALS=[{name:"Ko-fi",url:KOFI},{name:"YouTube",url:"https://youtube.com/@juno-static"},{name:"X",url:"https://x.com/Junostatic"},{name:"Facebook",url:"https://www.facebook.com/share/1ErSmbZrgG/"}];
 const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -265,6 +284,15 @@ function auto(){clearInterval(timer);if(reduce||paused){$("#auto").textContent=r
 ["mouseleave","focusout"].forEach(e=>car.addEventListener(e,()=>{paused=false;auto()}));
 tr.addEventListener("touchend",()=>setTimeout(()=>{paused=false;auto()},6000),{passive:true});auto();
 
+/* ---------- reels (no autoplay; one at a time) ---------- */
+const rt=$("#rtrack");
+REELS.forEach(([n,o],i)=>{const f=E("figure","rl "+o,`<video src="assets/reels/${n}.mp4" poster="assets/reels/${n}.jpg" playsinline preload="none" loop aria-label="Juno Static reel ${i+1}"></video>`);const v=f.firstChild;
+ const stop=()=>{f.classList.remove("on");v.controls=false};
+ v.onplay=()=>{rt.querySelectorAll("video").forEach(x=>{if(x!==v)x.pause()});if(!au.paused)au.pause();f.classList.add("on");v.controls=true};
+ v.onpause=()=>{if(v.ended||v.currentTime===0)stop()};
+ f.onclick=e=>{if(e.target===v&&v.controls)return;v.paused?v.play():v.pause()};rt.appendChild(f)});
+const rstep=d=>{const w=rt.children[0].offsetWidth+parseFloat(getComputedStyle(rt).gap);rt.scrollBy({left:d*w,behavior:reduce?"auto":"smooth"})};
+$("#rprev").onclick=()=>rstep(-1);$("#rnext").onclick=()=>rstep(1);
 /* ---------- room, shop ---------- */
 $("#mag").innerHTML=JOURNAL.map((j,i)=>`<article class="rv"><img src="${esc(j.img)}" alt="" loading="lazy"><p class="eyebrow">${esc(j.tag)} · placeholder</p><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p></article>`).join("");
 $("#shopgrid").innerHTML=PRODUCTS.map(p=>`<div class="prod rv"><div class="ph" ${p.img?`style="background-image:url(${esc(p.img)})"`:""}>${p.img?"":"IMAGE TBA"}</div><p class="eyebrow">${esc(p.cat)}</p><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><span class="price">${p.price?esc(p.price):"Price TBA"}</span>${p.url?`<a class="btn solid" href="${esc(p.url)}" target="_blank" rel="noopener">Buy on Ko-fi</a>`:'<a class="btn" aria-disabled="true" role="link">Coming soon</a>'}</div>`).join("");
